@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Executive Calendar — SUB_Tracker AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#515f74", "on-secondary-fixed": "#0d1c2e", "background": "#faf8ff",
+                        "surface-container": "#eaedff", "surface": "#faf8ff", "secondary-fixed": "#d5e3fc",
+                        "inverse-on-surface": "#eef0ff", "on-surface-variant": "#424750",
+                        "on-secondary-container": "#57657a", "error-container": "#ffdad6",
+                        "surface-variant": "#dae2fd", "tertiary-container": "#3232c1",
+                        "surface-container-highest": "#dae2fd", "tertiary": "#1508ad",
+                        "on-primary-fixed-variant": "#004882", "on-primary-fixed": "#001c38",
+                        "on-surface": "#131b2e", "secondary-container": "#d5e3fc",
+                        "on-secondary-fixed-variant": "#3a485b", "tertiary-fixed": "#e1e0ff",
+                        "surface-tint": "#27609d", "outline": "#727781", "primary-fixed-dim": "#a3c9ff",
+                        "on-tertiary-fixed-variant": "#2f2ebe", "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff", "on-background": "#131b2e", "tertiary-fixed-dim": "#c0c1ff",
+                        "primary": "#003461", "inverse-surface": "#283044", "primary-container": "#004b87",
+                        "error": "#ba1a1a", "primary-fixed": "#d3e4ff", "secondary-fixed-dim": "#b9c7df",
+                        "on-primary-container": "#8abcff", "surface-container-low": "#f2f3ff",
+                        "on-tertiary-container": "#b1b3ff", "on-tertiary-fixed": "#07006c",
+                        "on-error-container": "#93000a", "inverse-primary": "#a3c9ff",
+                        "surface-bright": "#faf8ff", "on-error": "#ffffff", "surface-container-high": "#e2e7ff",
+                        "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-dim": "#d2d9f4",
+                        "outline-variant": "#c2c6d1"
+                    },
+                    fontFamily: { "headline": ["Manrope"], "body": ["Inter"], "label": ["Inter"], "manrope": ["Manrope"] }
+                },
+            },
+        }
+    </script>
+    <style>
+        .text-indigo-primary {
+            color: #003366;
+        }
+
+        .bg-indigo-primary {
+            background-color: #003366;
+        }
+
+        .bg-indigo-light {
+            background-color: #EEF2FF;
+        }
+
+        .border-indigo-primary {
+            border-color: #003366;
+        }
+
+        .accent-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 51, 102, 0.1);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFD;
+            color: #1E293B;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .view-section.hidden {
+            display: none !important;
+        }
+
+        #side-dashboard,
+        #side-schedule {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <div id="view-dashboard" class="view-section min-h-screen flex items-center justify-center p-4">
+        <main class="w-full max-w-[1200px] bg-white rounded-[40px] shadow-2xl overflow-hidden flex min-h-[850px]">
+            <aside class="w-64 border-r border-gray-100 flex flex-col p-8 bg-white">
+                <div class="mb-10">
+                    <h1 class="text-xl font-bold text-indigo-primary">Executive Calendar</h1>
+                </div>
+                <div class="bg-indigo-light rounded-2xl p-4 mb-10 flex items-start gap-3">
+                    <div class="w-10 h-10 bg-indigo-primary rounded-xl flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[13px] font-semibold text-indigo-primary">The Concierge</p>
+                        <p class="text-[11px] text-gray-400">Your daily briefing is ready.</p>
+                    </div>
+                </div>
+                <nav class="flex-1 space-y-6">
+                    <div id="side-dashboard"
+                        class="flex items-center gap-3 text-indigo-primary font-semibold border-l-4 border-indigo-primary -ml-8 pl-7">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                        <span class="text-sm">Dashboard</span>
+                    </div>
+                    <div id="side-schedule"
+                        class="flex items-center gap-3 text-gray-500 hover:text-indigo-primary transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">event</span>
+                        <span class="text-sm">Daily Pulse</span>
+                    </div>
+                    <button
+                        class="w-full bg-indigo-primary text-white rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all font-medium mt-8 shadow-lg">
+                        <span class="text-xl leading-none">+</span><span class="text-sm">Create Event</span>
+                    </button>
+                </nav>
+            </aside>
+            <section class="flex-1 flex flex-col bg-white p-10 overflow-y-auto">
+                <header class="flex justify-between items-center mb-8">
+                    <nav class="flex gap-8 border-b-2 border-transparent">
+                        <a class="text-indigo-primary font-bold border-b-2 border-indigo-primary pb-2"
+                            href="#">Calendar</a>
+                        <a class="text-gray-400 font-medium hover:text-gray-600 transition-colors" href="#">Events</a>
+                        <a class="text-gray-300 font-medium cursor-default" href="#">Frame</a>
+                    </nav>
+                    <div class="flex items-center gap-6">
+                        <div class="relative w-64">
+                            <input
+                                class="w-full bg-gray-50 border-none rounded-full py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-indigo-100 transition-all"
+                                placeholder="Search events..." type="text" />
+                        </div>
+                        <img alt="Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0uhwu_RZtOULQRwR4xR5Vhj69uJ9gMwUjW7PpihDOWfHS6qLCy6memx8Fczd-6SprHbEH2HeO-3WAptIWl3FiwlwVvoIVy5G9PJNkBWE0GSPQI3TbcTQh-QPYIa1rrliuYJ3xgh4u6jhN3DvsMyN7XIB4a5KCU3vap6PrCj1QjJhEmdQsr8bT8u1otqKXAWrzHW2tJdkkQStfkuGyRQSXFUVZPvUVe5jiPdOUJOilPwyx7n1wHK3oOwj0iO9GlRUkvMPmR6vNn3LzZc" />
+                    </div>
+                </header>
+                <div class="flex-1 flex gap-8">
+                    <div class="flex-1">
+                        <div class="flex items-end justify-between mb-8">
+                            <div>
+                                <h2 class="text-5xl font-bold text-indigo-primary tracking-tight">October 2024</h2>
+                                <p class="text-gray-400 mt-2 text-sm font-medium">Quarter 4 • Productivity Score: 94%
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-[#F4F7FF] rounded-[32px] p-8">
+                            <div class="grid grid-cols-7 gap-y-2 mb-4">
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Sun</div>
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Mon</div>
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Tue</div>
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Wed</div>
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Thu</div>
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Fri</div>
+                                <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">
+                                    Sat</div>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2" id="calendar-days-grid">
+                            </div>
+                        </div>
+                        <div class="mt-8 relative">
+                            <input id="ai-input"
+                                class="w-full bg-[#F4F7FF] border-none rounded-2xl py-5 px-6 pr-20 text-sm focus:ring-2 focus:ring-indigo-100 placeholder-gray-400"
+                                placeholder="Type a task or command..." type="text" />
+                        </div>
+                    </div>
+                    <aside id="tasks-container" class="w-80 bg-[#F4F7FF] rounded-[40px] p-8 flex flex-col shadow-inner">
+                        <div class="flex justify-between items-end mb-2">
+                            <h3 class="text-3xl font-bold text-indigo-primary">Today</h3>
+                            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-tighter">Oct 24,
+                                2024</span>
+                        </div>
+                        <p class="text-gray-500 text-[13px] mb-8">Loading tasks...</p>
+                        <div class="space-y-4 flex-1" id="tasks-list">
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- VIEW 2: DAILY PULSE -->
+    <div id="view-schedule" class="view-section hidden min-h-screen">
+        <aside class="fixed left-0 top-0 h-full flex flex-col py-8 bg-[#f2f3ff] w-64 z-50">
+            <div class="px-8 mb-12">
+                <h1 class="font-manrope font-bold text-[#003461] text-2xl tracking-tight">Daily Pulse</h1>
+                <p class="font-manrope text-xs font-medium text-secondary mt-1 uppercase tracking-widest">Executive
+                    Concierge</p>
+            </div>
+            <nav class="flex-1 space-y-2">
+                <div id="side-dashboard-pulse"
+                    class="flex items-center h-12 transition-all hover:text-[#003461] text-[#515f74] px-8 cursor-pointer">
+                    <span class="material-symbols-outlined mr-4">grid_view</span>
+                    <span class="font-manrope text-sm font-medium">Dashboard</span>
+                </div>
+                <div
+                    class="flex items-center h-12 transition-all bg-white text-[#003461] font-bold rounded-l-full ml-4 pl-4">
+                    <span class="material-symbols-outlined mr-4">event</span>
+                    <span class="font-manrope text-sm font-bold">Schedule</span>
+                </div>
+            </nav>
+        </aside>
+        <main class="ml-64 flex-1 flex flex-col min-h-screen bg-background">
+            <header class="flex justify-between items-center w-full px-8 h-16 bg-[#faf8ff] sticky top-0 z-40">
+                <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-2">
+                        <span class="font-manrope text-xl font-bold text-[#003461] tracking-tight">October 2024</span>
+                        <span class="material-symbols-outlined text-secondary">expand_more</span>
+                    </div>
+                </div>
+            </header>
+            <div class="p-8 space-y-8 overflow-y-auto">
+                <section class="bg-surface-container-low p-4 rounded-2xl flex items-center justify-between">
+                    <div class="flex gap-2">
+                        <div
+                            class="flex flex-col items-center justify-center w-16 h-20 rounded-xl bg-primary text-white shadow-xl shadow-primary/20 scale-105">
+                            <span class="text-xs font-bold uppercase tracking-widest font-manrope">Wed</span><span
+                                class="text-lg font-extrabold font-manrope">25</span>
+                        </div>
+                    </div>
+                </section>
+                <div class="grid grid-cols-12 gap-8 items-start">
+                    <div class="col-span-8 bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="font-manrope text-2xl font-extrabold text-on-background">Wednesday Schedule</h2>
+                        </div>
+                        <div class="space-y-0 relative border-l-2 border-surface-container ml-16 pb-4"
+                            id="schedule-tasks-list">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>

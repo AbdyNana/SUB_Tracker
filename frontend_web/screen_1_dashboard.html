@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Executive Calendar Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <style data-purpose="typography">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFD;
+            color: #1E293B;
+        }
+    </style>
+    <style data-purpose="custom-colors">
+        .text-indigo-primary {
+            color: #003366;
+        }
+
+        .bg-indigo-primary {
+            background-color: #003366;
+        }
+
+        .bg-indigo-light {
+            background-color: #EEF2FF;
+        }
+
+        .border-indigo-primary {
+            border-color: #003366;
+        }
+
+        .accent-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 51, 102, 0.1);
+        }
+    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-[1200px] bg-white rounded-[40px] shadow-2xl overflow-hidden flex min-h-[850px]"
+        data-purpose="dashboard-container">
+        <aside class="w-64 border-r border-gray-100 flex flex-col p-8 bg-white" data-purpose="sidebar">
+            <div class="mb-10">
+                <h1 class="text-xl font-bold text-indigo-primary">Executive Calendar</h1>
+            </div>
+            <div class="bg-indigo-light rounded-2xl p-4 mb-10 flex items-start gap-3" data-purpose="briefing-card">
+                <div class="w-10 h-10 bg-indigo-primary rounded-xl flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[13px] font-semibold text-indigo-primary">The Concierge</p>
+                    <p class="text-[11px] text-gray-500">Your daily briefing is ready.</p>
+                </div>
+            </div>
+            <nav class="flex-1 space-y-6">
+                <div
+                    class="flex items-center gap-3 text-indigo-primary font-semibold border-l-4 border-indigo-primary -ml-8 pl-7">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    <span class="text-sm">Monthly View</span>
+                </div>
+                <button
+                    class="w-full bg-indigo-primary text-white rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all font-medium mt-8 shadow-lg">
+                    <span class="text-xl leading-none">+</span><span class="text-sm">Create Event</span>
+                </button>
+            </nav>
+            <div class="space-y-6 pt-10">
+                <div
+                    class="flex items-center gap-3 text-gray-500 hover:text-indigo-primary cursor-pointer transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    <span class="text-sm">Help</span>
+                </div>
+                <div
+                    class="flex items-center gap-3 text-gray-500 hover:text-indigo-primary cursor-pointer transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                    <span class="text-sm">Archive</span>
+                </div>
+            </div>
+        </aside>
+        <section class="flex-1 flex flex-col bg-white p-10 overflow-y-auto" data-purpose="main-content">
+            <header class="flex justify-between items-center mb-8">
+                <nav class="flex gap-8 border-b-2 border-transparent">
+                    <a class="text-indigo-primary font-bold border-b-2 border-indigo-primary pb-2" href="#">Calendar</a>
+                    <a class="text-gray-400 font-medium hover:text-gray-600 transition-colors" href="#">Events</a>
+                    <a class="text-gray-300 font-medium cursor-default" href="#">Frame</a>
+                </nav>
+                <div class="flex items-center gap-6">
+                    <div class="relative w-64">
+                        <input
+                            class="w-full bg-gray-50 border-none rounded-full py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-indigo-100 transition-all"
+                            placeholder="Search events..." type="text" />
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <button
+                        class="text-gray-400 hover:text-indigo-primary transition-colors flex items-center justify-center"
+                        title="System Settings">
+                        <span class="material-symbols-outlined text-[24px]">settings</span>
+                    </button>
+                    <img alt="Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover"
+                        src="https://lh3.googleusercontent.com/aida/ADBb0uhwu_RZtOULQRwR4xR5Vhj69uJ9gMwUjW7PpihDOWfHS6qLCy6memx8Fczd-6SprHbEH2HeO-3WAptIWl3FiwlwVvoIVy5G9PJNkBWE0GSPQI3TbcTQh-QPYIa1rrliuYJ3xgh4u6jhN3DvsMyN7XIB4a5KCU3vap6PrCj1QjJhEmdQsr8bT8u1otqKXAWrzHW2tJdkkQStfkuGyRQSXFUVZPvUVe5jiPdOUJOilPwyx7n1wHK3oOwj0iO9GlRUkvMPmR6vNn3LzZc"
+                        style="clip-path: circle(50% at 50% 50%);" />
+                </div>
+            </header>
+            <div class="flex-1 flex gap-8">
+                <div class="flex-1">
+                    <div class="flex items-end justify-between mb-8">
+                        <div>
+                            <h2 class="text-5xl font-bold text-indigo-primary tracking-tight">October 2024</h2>
+                            <p class="text-gray-400 mt-2 text-sm font-medium">Quarter 4 • Productivity Score: 94%</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-2.5 bg-gray-50 rounded-full hover:bg-gray-100 transition-colors"><svg
+                                    class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"></path>
+                                </svg></button>
+                            <button class="p-2.5 bg-gray-50 rounded-full hover:bg-gray-100 transition-colors"><svg
+                                    class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"></path>
+                                </svg></button>
+                        </div>
+                    </div>
+                    <div class="bg-[#F4F7FF] rounded-[32px] p-8" data-purpose="calendar-grid-container">
+                        <div class="grid grid-cols-7 gap-y-2 mb-4">
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Sun
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Mon
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Tue
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Wed
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Thu
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Fri
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-gray-400 tracking-widest uppercase">Sat
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2" id="calendar-days-grid">
+                            <div class="h-24 flex items-start justify-center pt-4 text-gray-300 font-medium">29</div>
+                            <div class="h-24 flex items-start justify-center pt-4 text-gray-300 font-medium">30</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex flex-col items-center justify-start pt-4 shadow-sm">
+                                <span class="font-bold text-indigo-primary">1</span>
+                                <div class="w-1 h-3 bg-indigo-primary rounded-full mt-2"></div>
+                            </div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex flex-col items-center justify-start pt-4 shadow-sm">
+                                <span class="font-bold text-indigo-primary">2</span></div>
+                            <div
+                                class="h-24 bg-white rounded-2xl border-2 border-indigo-100 flex flex-col items-center justify-start pt-4 shadow-sm">
+                                <span class="font-bold text-indigo-primary">3</span>
+                                <div class="flex gap-1 mt-6">
+                                    <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+                                    <div class="w-1.5 h-1.5 bg-indigo-900 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                4</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                5</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                6</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                7</div>
+                            <div
+                                class="h-24 bg-indigo-primary rounded-2xl flex flex-col items-center justify-center shadow-lg relative z-10 scale-105">
+                                <span class="font-bold text-white text-xl">8</span><span
+                                    class="text-[8px] text-white opacity-80 uppercase mt-1">Board Meeting</span></div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                9</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                10</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                11</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                12</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                13</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                14</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                15</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                16</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                17</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                18</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                19</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                20</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                21</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                22</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                23</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                24</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                25</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                26</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                27</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                28</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                29</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                30</div>
+                            <div
+                                class="h-24 bg-white rounded-2xl flex items-start justify-center pt-4 shadow-sm font-bold text-indigo-primary">
+                                31</div>
+                            <div class="h-24 flex items-start justify-center pt-4 text-gray-300 font-medium">1</div>
+                            <div class="h-24 flex items-start justify-center pt-4 text-gray-300 font-medium">2</div>
+                        </div>
+                    </div>
+                    <div class="mt-8 relative" data-purpose="command-bar">
+                        <input id="ai-input"
+                            class="w-full bg-[#F4F7FF] border-none rounded-2xl py-5 px-6 pr-20 text-sm focus:ring-2 focus:ring-indigo-100 placeholder-gray-400"
+                            placeholder="Type a task or command..." type="text" />
+                        <div
+                            class="absolute right-6 top-1/2 -translate-y-1/2 flex items-center gap-4 text-indigo-primary">
+                            <button class="hover:opacity-70 transition-opacity"><svg class="w-5 h-5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg></button>
+                            <button class="hover:opacity-70 transition-opacity"><svg class="w-5 h-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                                </svg></button>
+                        </div>
+                    </div>
+                </div>
+                <aside id="tasks-container" class="w-80 bg-[#F4F7FF] rounded-[40px] p-8 flex flex-col shadow-inner"
+                    data-purpose="today-tasks">
+                    <div class="flex justify-between items-end mb-2">
+                        <h3 class="text-3xl font-bold text-indigo-primary">Today</h3>
+                        <span class="text-[11px] font-bold text-gray-400 uppercase tracking-tighter">Oct 24, 2024</span>
+                    </div>
+                    <p class="text-gray-500 text-[13px] mb-8">Loading tasks...</p>
+                    <div class="space-y-4 flex-1" id="tasks-list">
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

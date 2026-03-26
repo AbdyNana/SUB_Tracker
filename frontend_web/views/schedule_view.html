@@ -1,0 +1,306 @@
+<!-- TopNavBar (Horizontal Top Bar) -->
+<header class="flex justify-between items-center w-full pb-6 sticky top-0 z-40 bg-white">
+    <div class="flex items-center gap-8">
+        <div class="flex items-center gap-2">
+            <span class="font-manrope text-xl font-bold text-[#003461] tracking-tight">October 2023</span>
+            <span class="material-symbols-outlined text-secondary" data-icon="expand_more">expand_more</span>
+        </div>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg"
+                data-icon="search">search</span>
+            <input
+                class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-80 text-sm focus:ring-2 focus:ring-primary/20 font-body"
+                placeholder="Search schedule or meetings..." type="text" />
+        </div>
+    </div>
+    <div class="flex items-center gap-6">
+        <div class="flex items-center gap-4">
+            <button class="p-2 text-secondary hover:bg-[#eaedff] rounded-full transition-colors"><span
+                    class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span></button>
+            <button class="p-2 text-secondary hover:bg-[#eaedff] rounded-full transition-colors relative">
+                <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+            </button>
+            <button class="p-2 text-secondary hover:bg-[#eaedff] rounded-full transition-colors"><span
+                    class="material-symbols-outlined" data-icon="settings">settings</span></button>
+        </div>
+        <div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary/10">
+            <img alt="User profile" class="w-full h-full object-cover"
+                data-alt="professional portrait of a confident male executive in a tailored suit with soft office background lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcR7ln4dxcPP8xGVofPmMiJefi0CXHfOqkFPYXzeBdoIegNkAiT2mA85i3kqRWKjIN6OVIwh-tdjHdo9FfpzFHbyS0zRgEkjuBWWl10XmkpeELYJFebbkAIvjv19P2Ans3ZZywDavbNIV01uGl170WnnmNIGPueR214joiERHkghgmW5-jmmee44YjhxFS-HhrKT6RQzjOcwk374P3gseMHrB0E7sBsp2qb6EMHD6GteOgfBLM_e_7p2YZyvO7hrfriT1s1wwo1TXJ" />
+        </div>
+    </div>
+</header>
+<!-- Page Content -->
+<div class="pt-2 space-y-8">
+    <!-- Day/Date Selector -->
+    <section class="bg-surface-container-low p-4 rounded-2xl flex items-center justify-between">
+        <div class="flex gap-2">
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl transition-all cursor-pointer hover:bg-white/50 text-secondary">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Mon</span>
+                <span class="text-lg font-extrabold font-manrope">23</span>
+            </div>
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl transition-all cursor-pointer hover:bg-white/50 text-secondary">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Tue</span>
+                <span class="text-lg font-extrabold font-manrope">24</span>
+            </div>
+            <!-- Active Day -->
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl bg-primary text-white shadow-xl shadow-primary/20 scale-105">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Wed</span>
+                <span class="text-lg font-extrabold font-manrope">25</span>
+            </div>
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl transition-all cursor-pointer hover:bg-white/50 text-secondary">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Thu</span>
+                <span class="text-lg font-extrabold font-manrope">26</span>
+            </div>
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl transition-all cursor-pointer hover:bg-white/50 text-secondary">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Fri</span>
+                <span class="text-lg font-extrabold font-manrope">27</span>
+            </div>
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl transition-all cursor-pointer hover:bg-white/50 text-secondary/40">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Sat</span>
+                <span class="text-lg font-extrabold font-manrope">28</span>
+            </div>
+            <div
+                class="flex flex-col items-center justify-center w-16 h-20 rounded-xl transition-all cursor-pointer hover:bg-white/50 text-secondary/40">
+                <span class="text-xs font-bold uppercase tracking-widest font-manrope">Sun</span>
+                <span class="text-lg font-extrabold font-manrope">29</span>
+            </div>
+        </div>
+        <div class="pr-4">
+            <div
+                class="flex items-center gap-2 text-primary bg-white py-2 px-4 rounded-full font-manrope font-bold text-sm shadow-sm cursor-pointer hover:bg-surface-bright">
+                <span class="material-symbols-outlined text-base" data-icon="today">today</span>
+                Go to Today
+            </div>
+        </div>
+    </section>
+    <!-- Main Layout Grid -->
+    <div class="grid grid-cols-12 gap-8 items-start pb-10">
+        <!-- Left Column (Main Timeline) -->
+        <div class="col-span-8 bg-surface-container-lowest rounded-2xl p-8 shadow-sm border border-outline-variant/10">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="font-manrope text-2xl font-extrabold text-on-background">Wednesday Schedule</h2>
+                <div class="flex gap-2">
+                    <button class="p-2 rounded-lg hover:bg-surface-container transition-colors"><span
+                            class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span></button>
+                </div>
+            </div>
+            <!-- Timeline -->
+            <div class="space-y-0 relative">
+                <!-- Hour Rows -->
+                <div class="relative border-l-2 border-surface-container ml-16 pb-4">
+                    <!-- Current Time Indicator (Floating) -->
+                    <div class="absolute w-full flex items-center gap-2 top-[310px] -left-16 z-10">
+                        <span
+                            class="bg-tertiary text-white text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">11:15
+                            AM</span>
+                        <div class="h-0.5 flex-1 bg-tertiary"></div>
+                        <div class="w-2 h-2 bg-tertiary rounded-full -ml-1"></div>
+                    </div>
+                    <!-- Hour Blocks -->
+                    <!-- 08:00 Block -->
+                    <div class="flex items-start mb-8 group">
+                        <span
+                            class="absolute -left-16 text-xs font-bold text-secondary-fixed-variant/60 font-manrope mt-1">08:00
+                            AM</span>
+                        <div
+                            class="ml-6 flex-1 bg-[#f5f8ff] border-l-4 border-primary p-4 rounded-xl shadow-sm transition-transform hover:scale-[1.01] cursor-pointer">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-manrope font-bold text-primary">Board Meeting: Q4 Forecast</h3>
+                                    <div class="flex items-center gap-3 mt-1 text-on-surface-variant text-xs">
+                                        <span class="flex items-center gap-1"><span
+                                                class="material-symbols-outlined text-sm"
+                                                data-icon="location_on">location_on</span> Conference Room A</span>
+                                        <span class="flex items-center gap-1"><span
+                                                class="material-symbols-outlined text-sm"
+                                                data-icon="schedule">schedule</span> 08:00 - 09:30</span>
+                                    </div>
+                                </div>
+                                <span
+                                    class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded">PRIORITY</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 10:00 Block -->
+                    <div class="flex items-start mb-8">
+                        <span
+                            class="absolute -left-16 text-xs font-bold text-secondary-fixed-variant/60 font-manrope mt-1">10:00
+                            AM</span>
+                        <div
+                            class="ml-6 flex-1 bg-surface-container-low p-4 rounded-xl border-l-4 border-tertiary transition-transform hover:scale-[1.01] cursor-pointer">
+                            <h3 class="font-manrope font-bold text-on-background">Strategy Sync</h3>
+                            <div class="flex items-center gap-3 mt-1 text-on-surface-variant text-xs">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="videocam">videocam</span> Microsoft Teams</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="schedule">schedule</span> 10:00 - 11:00</span>
+                            </div>
+                            <div class="flex -space-x-2 mt-3">
+                                <img alt="attendee 1" class="w-6 h-6 rounded-full border-2 border-white object-cover"
+                                    data-alt="portrait of a female professional with glasses"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6VlVvoRETOB1_FsPLqbSDX6_fu4jerL94wIlpAb-o3uodYJ0SRbznSo-zXmkO-Pg_Vd0FneyJSIv2wbGCXNmv0hV8obRUInIX6w5XW-K5YNBzEV2Zzzhrw-q-6CW5MZTUClgLW4tY2CLBak1AP8_ja3Pl6rLFvakoTP1US148F0yEt8mLFez4I-TYzxHZbNzKqOSMyjrwMuTUrcdeURfcfCxqzTyHr6zZDI_W1ACvFhi7CoKtZjz76PKQ1mznG9NK4aQ83udzWEkh" />
+                                <img alt="attendee 2" class="w-6 h-6 rounded-full border-2 border-white object-cover"
+                                    data-alt="portrait of a male professional in a blue shirt"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-LL3EF259Wgv_6x1-fteCwobX7nW3p6_wQkOIZjC3K3bF1-Kz9PEo8QsOrYxQM5J-gw4r_2zzCYdcOlcNlHbfNVTQXbTIuJ3ZntbA5vGVOiRIgugysOS6XOikA8YxP1cSyFg3Pb36bnSOllS8JOFPuDAaq0LfSXckm72o6I-N_mlLg0KptwNCdIr5apViuKl6fzhcS84zzcqC9589ZevAfyTsCggA7X5oh-LOwQHIRjHu5K46W2IO7kfEb75ElRKCsrCU1g4VsqH7" />
+                                <div
+                                    class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[8px] font-bold">
+                                    +3</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 12:00 Block -->
+                    <div class="flex items-start mb-8">
+                        <span
+                            class="absolute -left-16 text-xs font-bold text-secondary-fixed-variant/60 font-manrope mt-1">12:00
+                            PM</span>
+                        <div
+                            class="ml-6 flex-1 bg-[#fffaf5] border-l-4 border-orange-400 p-4 rounded-xl shadow-sm transition-transform hover:scale-[1.01] cursor-pointer">
+                            <h3 class="font-manrope font-bold text-on-background">Client Lunch: Global Tech Partners
+                            </h3>
+                            <div class="flex items-center gap-3 mt-1 text-on-surface-variant text-xs">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="restaurant">restaurant</span> The Blue Oyster Bistro</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="schedule">schedule</span> 12:00 - 13:30</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 14:00 Block -->
+                    <div class="flex items-start mb-8">
+                        <span
+                            class="absolute -left-16 text-xs font-bold text-secondary-fixed-variant/60 font-manrope mt-1">02:00
+                            PM</span>
+                        <div
+                            class="ml-6 flex-1 bg-[#f8f5ff] border-l-4 border-secondary p-4 rounded-xl shadow-sm transition-transform hover:scale-[1.01] cursor-pointer">
+                            <h3 class="font-manrope font-bold text-on-background">Project Demo: Pulse AI</h3>
+                            <div class="flex items-center gap-3 mt-1 text-on-surface-variant text-xs">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="location_on">location_on</span> Lab 402</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="schedule">schedule</span> 14:00 - 15:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 16:00 Empty Block -->
+                    <div class="flex items-start mb-8 group h-20">
+                        <span
+                            class="absolute -left-16 text-xs font-bold text-secondary-fixed-variant/60 font-manrope mt-1">04:00
+                            PM</span>
+                        <div
+                            class="ml-6 flex-1 border-2 border-dashed border-outline-variant/30 rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                            <button class="text-primary font-manrope font-bold text-sm flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+                                Schedule Meeting
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 18:00 Block -->
+                    <div class="flex items-start mb-8">
+                        <span
+                            class="absolute -left-16 text-xs font-bold text-secondary-fixed-variant/60 font-manrope mt-1">06:00
+                            PM</span>
+                        <div
+                            class="ml-6 flex-1 bg-surface-container-low p-4 rounded-xl border-l-4 border-primary-fixed-dim transition-transform hover:scale-[1.01] cursor-pointer">
+                            <h3 class="font-manrope font-bold text-on-background">Review Weekly Reports</h3>
+                            <div class="flex items-center gap-3 mt-1 text-on-surface-variant text-xs">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="home">home</span> Home Office</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm"
+                                        data-icon="schedule">schedule</span> 18:00 - 19:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Right Column (Sidebar Briefing) -->
+        <div class="col-span-4 space-y-8">
+            <!-- Daily Briefing Panel -->
+            <div class="bg-surface-container-high rounded-2xl p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                    </div>
+                    <div>
+                        <h3 class="font-manrope font-bold text-lg">Daily Briefing</h3>
+                        <p class="text-xs text-on-surface-variant font-medium">Assistant AI Insights</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white/60 p-4 rounded-xl">
+                        <p class="text-sm font-body text-on-surface leading-relaxed">
+                            You have <span class="font-bold text-primary">4 high-priority</span> meetings today. Total
+                            focus time available: <span class="font-bold">2.5 hours</span>.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-secondary font-manrope">Action
+                            Required</h4>
+                        <div class="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm">
+                            <span class="material-symbols-outlined text-error" data-icon="error">error</span>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold text-on-background">Approve Q4 Budget</p>
+                                <p class="text-[10px] text-secondary">Due in 3 hours</p>
+                            </div>
+                            <button class="text-primary hover:text-primary/70 transition-colors"><span
+                                    class="material-symbols-outlined"
+                                    data-icon="arrow_forward_ios">arrow_forward_ios</span></button>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm">
+                            <span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+                            <div class="flex-1">
+                                <p class="text-xs font-bold text-on-background">Reply to Sarah (HR)</p>
+                                <p class="text-[10px] text-secondary">Follow up on recruitment</p>
+                            </div>
+                            <button class="text-primary hover:text-primary/70 transition-colors"><span
+                                    class="material-symbols-outlined"
+                                    data-icon="arrow_forward_ios">arrow_forward_ios</span></button>
+                        </div>
+                    </div>
+                    <!-- Quick Task Input -->
+                    <div class="pt-6 border-t border-outline-variant/30">
+                        <label
+                            class="text-[10px] font-bold uppercase tracking-widest text-secondary block mb-2 px-1">Quick
+                            Add Task</label>
+                        <div class="relative group">
+                            <input
+                                class="w-full bg-white border-none rounded-xl py-3 pl-4 pr-12 text-sm font-body shadow-sm focus:ring-2 focus:ring-primary/20 placeholder:text-secondary/50"
+                                placeholder="I need to..." type="text" />
+                            <button
+                                class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center hover:bg-tertiary hover:text-white transition-all">
+                                <span class="material-symbols-outlined text-lg" data-icon="mic">mic</span>
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-on-surface-variant/60 italic mt-2 px-1">"Remind me to call the
+                            architect at 5 PM"</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Voice Waveform Floating Panel (Signature Piece) -->
+            <div
+                class="bg-white/80 backdrop-blur-xl border border-white/50 rounded-2xl p-6 shadow-2xl shadow-tertiary/5">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-tertiary font-manrope">Voice Assistant Active</span>
+                    <span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span>
+                </div>
+                <div class="flex items-end justify-center gap-1.5 h-16">
+                    <div class="w-1.5 bg-tertiary/20 rounded-full h-4"></div>
+                    <div class="w-1.5 bg-tertiary/40 rounded-full h-8"></div>
+                    <div class="w-1.5 bg-tertiary/60 rounded-full h-12"></div>
+                    <div class="w-1.5 bg-tertiary rounded-full h-16"></div>
+                    <div class="w-1.5 bg-tertiary/60 rounded-full h-10"></div>
+                    <div class="w-1.5 bg-tertiary/40 rounded-full h-6"></div>
+                    <div class="w-1.5 bg-tertiary/20 rounded-full h-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
